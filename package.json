@@ -1,0 +1,17 @@
+{
+  "name": "x402hub",
+  "version": "1.0.0",
+  "description": "Unified x402 & MCP Directory Hub — 50 live Solana Mainnet pay-per-call AI agent microservices",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://x402hub-402.netlify.app",
+  "keywords": [
+    "x402",
+    "mcp",
+    "model-context-protocol",
+    "solana",
+    "usdc",
+    "ai-agents",
+    "micropayments"
+  ]
+}
