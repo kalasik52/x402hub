@@ -1,17 +1,38 @@
 {
-  "name": "x402hub",
-  "version": "1.0.0",
-  "description": "Unified x402 & MCP Directory Hub — 50 live Solana Mainnet pay-per-call AI agent microservices",
-  "license": "MIT",
+  "name": "x402hub-mcp",
+  "version": "1.0.1",
+  "description": "MCP server for x402Hub — discover and query 50 live Solana Mainnet USDC pay-per-call (x402) developer & AI agent APIs.",
   "type": "module",
+  "bin": {
+    "x402hub-mcp": "./bin/x402hub-mcp.mjs"
+  },
+  "files": [
+    "bin/x402hub-mcp.mjs",
+    "stdio-mcp.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
   "homepage": "https://x402hub-402.netlify.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kalasik52/x402hub.git"
+  },
   "keywords": [
-    "x402",
     "mcp",
     "model-context-protocol",
+    "x402",
     "solana",
     "usdc",
-    "ai-agents",
-    "micropayments"
+    "ai-agent",
+    "micropayments",
+    "claude",
+    "cursor",
+    "windsurf",
+    "pay-per-call",
+    "http-402"
   ]
 }

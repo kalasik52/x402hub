@@ -14,6 +14,31 @@ Zero API keys. Zero accounts. Zero monthly subscriptions. Agents pay per request
 
 ---
 
+## Instant install (npx)
+
+Run the stdio MCP server with a single command (Node.js 18+):
+
+```bash
+npx -y github:kalasik52/x402hub
+```
+
+Claude Desktop, Cursor, and Windsurf stdio MCP config:
+
+```json
+{
+  "mcpServers": {
+    "x402hub": {
+      "command": "npx",
+      "args": ["-y", "github:kalasik52/x402hub"]
+    }
+  }
+}
+```
+
+Optional: set `X402HUB_MCP_URL` to point the launcher at another Streamable HTTP MCP endpoint. Default: `https://x402hub-402.netlify.app/api/mcp`.
+
+---
+
 ## Quick Start: Connect via MCP
 
 Add `x402Hub` to **Cursor**, **Claude Desktop**, **Windsurf**, or any Streamable HTTP MCP client:
@@ -146,6 +171,9 @@ npx netlify-cli dev
 
 ### Repository Structure
 - `public/` — Static directory UI (`index.html`), `llms.txt`, `openapi.json`, `sitemap.xml`, `robots.txt`, and `.well-known/x402.json`.
+- `bin/x402hub-mcp.mjs` — Stdio MCP launcher for `npx -y github:kalasik52/x402hub`.
+- `stdio-mcp.mjs` — Local stdio MCP entrypoint used by the Glama Docker build.
+- `Dockerfile` — Glama-compatible image (`CMD ["node", "stdio-mcp.mjs"]`).
 - `netlify/functions/mcp.mjs` — Streamable HTTP MCP JSON-RPC handler (`/api/mcp`).
 - `netlify/functions/catalog.mjs` — Filterable JSON catalog API (`/api/catalog`).
 - `netlify/functions/_catalog.mjs` — Canonical registry metadata for all 50 services.
