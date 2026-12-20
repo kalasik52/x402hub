@@ -28,6 +28,18 @@ Add `x402Hub` to **Cursor**, **Claude Desktop**, **Windsurf**, or any Streamable
 }
 ```
 
+### curl quickstart
+
+```bash
+# Catalog JSON (all 50 services)
+curl -s https://x402hub-402.netlify.app/api/catalog | head
+
+# MCP tools/list over Streamable HTTP
+curl -s -X POST https://x402hub-402.netlify.app/api/mcp \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
 ### Built-in MCP Tools
 - `list_x402_services` — List or filter all 50 live x402/MCP services by category or search query.
 - `get_service_details` — Inspect endpoints, prices, OpenAPI/x402 manifests, and MCP URLs for any service.

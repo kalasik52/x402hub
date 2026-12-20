@@ -1,0 +1,13 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "name": "x402hub",
+  "description": "Unified open directory and Streamable HTTP MCP + HTTP 402 (x402) gateway indexing 50 live pay-per-call developer & AI agent microservices settling directly in USDC on Solana Mainnet.",
+  "repository": "https://github.com/kalasik52/x402hub",
+  "homepage": "https://x402hub-402.netlify.app",
+  "license": "MIT",
+  "remote": {
+    "url": "https://x402hub-402.netlify.app/api/mcp",
+    "transport": "streamable-http"
+  },
+  "environmentVariables": []
+}
