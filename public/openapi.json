@@ -1,0 +1,79 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "x402Hub Unified Directory API",
+    "version": "1.0.0",
+    "description": "Master discovery API and MCP server for 50 live Solana Mainnet USDC x402 microservices."
+  },
+  "servers": [
+    {
+      "url": "https://x402hub-402.netlify.app"
+    }
+  ],
+  "paths": {
+    "/api/catalog": {
+      "get": {
+        "summary": "Get full 50-service x402/MCP catalog",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "JSON directory of all 50 services and featured products"
+          }
+        }
+      }
+    },
+    "/api/mcp": {
+      "get": {
+        "summary": "Get MCP server info",
+        "responses": {
+          "200": {
+            "description": "MCP metadata"
+          }
+        }
+      },
+      "post": {
+        "summary": "JSON-RPC 2.0 MCP endpoint (initialize, tools/list, tools/call)",
+        "responses": {
+          "200": {
+            "description": "JSON-RPC response"
+          }
+        }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "summary": "Health check",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/.well-known/x402.json": {
+      "get": {
+        "summary": "x402 V2 discovery manifest for all 50 services",
+        "responses": {
+          "200": {
+            "description": "x402 JSON manifest"
+          }
+        }
+      }
+    }
+  }
+}
