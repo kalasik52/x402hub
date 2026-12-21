@@ -1,0 +1,57 @@
+{
+  "name": "blockchainiq-x402-ai-sdk",
+  "version": "1.0.0",
+  "description": "Vercel AI SDK tools and risk-aware pre-trade intelligence engine for the Blockchain IQ x402 v2 API (Solana, Base & Polygon USDC).",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "demo:free": "tsx examples/free-probe.ts",
+    "demo:paid": "tsx examples/paid-brief.ts",
+    "demo:agent": "tsx examples/ai-agent.ts"
+  },
+  "keywords": [
+    "blockchain-iq",
+    "x402",
+    "vercel-ai-sdk",
+    "ai-sdk",
+    "solana",
+    "base",
+    "usdc",
+    "crypto",
+    "trading-agent"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "^3.0.0",
+    "@scure/base": "^1.2.4",
+    "@solana/kit": "^8.7.0",
+    "@x402/core": "^2.34.0",
+    "@x402/evm": "^2.34.0",
+    "@x402/fetch": "^2.34.0",
+    "@x402/svm": "^2.34.0",
+    "ai": "^7.1.16",
+    "dotenv": "^16.4.7",
+    "viem": "^2.48.11",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2"
+  }
+}
