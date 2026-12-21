@@ -1,4 +1,6 @@
 # x402Hub
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-kalasik52-x402hub-40e77b3f/badge.svg)](https://www.tensorblock.co/mcp/servers/github-kalasik52-x402hub-40e77b3f)
+
 
 Unified open directory and Streamable HTTP **MCP** + **HTTP 402 (x402)** gateway indexing **50 live pay-per-call developer & AI agent microservices** settling directly in **USDC on Solana Mainnet**.
 
