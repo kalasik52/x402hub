@@ -1,6 +1,19 @@
 # x402Hub
 
-Unified open directory and Streamable HTTP **MCP** + **HTTP 402 (x402)** gateway indexing **50 live pay-per-call developer & AI agent microservices** settling directly in **USDC on Solana Mainnet**.
+An open **discovery catalog** with 50 service entries and four read-only MCP tools. The hub lists metadata; it does not run 50 tools on your behalf. A listed endpoint, or an HTTP 402 response, is not a successful end-to-end service test.
+
+## First result in one minute: offline CSV → JSON
+
+From an existing checkout, run with Python 3.8+ (on Windows, use `py -3` in place of `python3`):
+
+```sh
+python3 -I examples/offline-csv/csv_to_json.py
+python3 -I examples/offline-csv/test_csv_to_json.py
+```
+
+The sample's three input rows become two JSON records: `001` / `Mug, blue` and `002` / `Notebook "A5"`. This is a standalone local demonstration, not a call to a hosted service. No dependencies to install, account, wallet, network or payment required to run it. [Try your own CSV or check the expected output.](./examples/offline-csv/README.md)
+
+## Directory interfaces
 
 - **Live Hub:** https://x402hub-402.netlify.app
 - **Streamable HTTP MCP Endpoint:** `https://x402hub-402.netlify.app/api/mcp`
@@ -10,13 +23,13 @@ Unified open directory and Streamable HTTP **MCP** + **HTTP 402 (x402)** gateway
 - **JSON Catalog API:** https://x402hub-402.netlify.app/api/catalog
 - **OpenAPI Spec:** https://x402hub-402.netlify.app/openapi.json
 
-Zero API keys. Zero accounts. Zero monthly subscriptions. Agents pay per request ($0.003–$0.01 USDC) using standard HTTP `402 Payment Required` on Solana Mainnet.
+The directory's metadata interfaces are distinct from the service execution endpoints.
 
 ---
 
 ## Instant install (npx)
 
-Run the stdio MCP server with a single command (Node.js 18+):
+This Node.js 18+ launcher talks to the hosted MCP endpoint. Fetching it via npx and retrieving hosted catalog data require network access; neither is needed for the offline example above.
 
 ```bash
 npx -y github:kalasik52/x402hub
@@ -65,23 +78,22 @@ curl -s -X POST https://x402hub-402.netlify.app/api/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
-### Built-in MCP Tools
-- `list_x402_services` — List or filter all 50 live x402/MCP services by category or search query.
-- `get_service_details` — Inspect endpoints, prices, OpenAPI/x402 manifests, and MCP URLs for any service.
-- `search_x402_tools` — Semantic/keyword lookup across all 50 microservices for agent tool routing.
+### Built-in MCP tools (hosted)
+
+| Tool | Purpose |
+| --- | --- |
+| `list_x402_services` | Browse the catalog; optionally filter by category. |
+| `search_x402_services` | Case-insensitive substring search across name, slug, description and category; not vector or semantic search. |
+| `get_service_details` | Return catalog metadata for one service by slug. |
+| `get_payment_config` | Read configuration metadata only; does not execute services or move funds. |
+
+For a read-only discovery check, call `search_x402_services` with `{"query":"csv"}` on the **hosted** endpoint; the text content contains a serialized object with a `services` array. Use a returned `slug` as the argument to `get_service_details`. This checks the directory, not any underlying service.
+
+**Docker vs. hosted vs. npx:** the repository Dockerfile runs `stdio-mcp.mjs`, an introspection build: `tools/list` reports schemas; `tools/call` returns a `discoveryOnly` hint, not service data. The separate `bin/x402hub-mcp.mjs` used by npx forwards to the hosted endpoint. Use the local CSV example to try a real transformation without network access.
 
 ---
 
-## How HTTP 402 Solana USDC Settlement Works
-
-1. Call any paid endpoint (e.g. `GET` or `POST`) without payment headers.
-2. Receive `HTTP 402 Payment Required` with structured x402 payment requirements (network: `solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`, asset: USDC `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`, amount, payTo address).
-3. Pay the requested USDC amount on Solana Mainnet (via any x402 facilitator such as PayAI / Dexter, or direct on-chain transfer).
-4. Retry the request with the payment proof header (`X-PAYMENT` / `PAYMENT-SIGNATURE`) to receive the deterministic JSON/data response immediately.
-
----
-
-## Catalog of All 50 Live Services
+## Catalog (50 entries)
 
 ### Dev & API (13)
 
