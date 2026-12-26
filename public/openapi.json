@@ -65,9 +65,19 @@
         }
       }
     },
-    "/.well-known/x402.json": {
+    "/.well-known/x402": {
       "get": {
         "summary": "x402 V2 discovery manifest for all 50 services",
+        "responses": {
+          "200": {
+            "description": "x402 JSON manifest"
+          }
+        }
+      }
+    },
+    "/.well-known/x402.json": {
+      "get": {
+        "summary": "x402 V2 discovery manifest for all 50 services (JSON alias)",
         "responses": {
           "200": {
             "description": "x402 JSON manifest"

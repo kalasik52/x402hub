@@ -18,7 +18,7 @@ The sample's three input rows become two JSON records: `001` / `Mug, blue` and `
 - **Live Hub:** https://x402hub-402.netlify.app
 - **Streamable HTTP MCP Endpoint:** `https://x402hub-402.netlify.app/api/mcp`
 - **Official MCP Registry:** `app.netlify.x402hub-402/x402hub` ([registry entry](https://registry.modelcontextprotocol.io/v0.1/servers?search=x402hub))
-- **x402 Discovery Manifest:** https://x402hub-402.netlify.app/.well-known/x402.json
+- **x402 Discovery Manifest:** https://x402hub-402.netlify.app/.well-known/x402 (alias: `/.well-known/x402.json`)
 - **LLM Catalog (`llms.txt`):** https://x402hub-402.netlify.app/llms.txt
 - **JSON Catalog API:** https://x402hub-402.netlify.app/api/catalog
 - **OpenAPI Spec:** https://x402hub-402.netlify.app/openapi.json
@@ -183,6 +183,7 @@ npx netlify-cli dev
 
 ### Repository Structure
 - `public/` — Static directory UI (`index.html`), `llms.txt`, `openapi.json`, `sitemap.xml`, `robots.txt`, and `.well-known/x402.json`.
+- `netlify/functions/x402-well-known.mjs` — Serves the same x402 catalog at `/.well-known/x402` and `/.well-known/x402.json`.
 - `bin/x402hub-mcp.mjs` — Stdio MCP launcher for `npx -y github:kalasik52/x402hub`.
 - `stdio-mcp.mjs` — Local stdio MCP entrypoint used by the Glama Docker build.
 - `Dockerfile` — Glama-compatible image (`CMD ["node", "stdio-mcp.mjs"]`).

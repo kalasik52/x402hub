@@ -7,7 +7,7 @@ export const SOLANA_CAIP2 = "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp";
 export const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Accept, Authorization",
+  "Access-Control-Allow-Headers": "Content-Type, Accept, Authorization, Mcp-Session-Id, MCP-Protocol-Version, Last-Event-ID",
 };
 
 export function jsonResponse(data, status = 200) {
@@ -15,6 +15,30 @@ export function jsonResponse(data, status = 200) {
     status,
     headers: { "Content-Type": "application/json; charset=utf-8", ...CORS_HEADERS },
   });
+}
+
+export function buildX402Manifest() {
+  return {
+    x402Version: 2,
+    name: "x402Hub",
+    description: "Unified directory of 50 live pay-per-call x402 & MCP microservices on Solana Mainnet USDC, plus featured digital products.",
+    url: HUB_URL,
+    network: SOLANA_CAIP2,
+    networkName: "solana-mainnet",
+    payTo: WALLET,
+    asset: USDC_MINT,
+    usdcAta: USDC_ATA,
+    symbol: "USDC",
+    decimals: 6,
+    mcp: {
+      endpoint: `${HUB_URL}/api/mcp`,
+      protocolVersion: "2024-11-05",
+    },
+    catalogEndpoint: `${HUB_URL}/api/catalog`,
+    totalServices: SERVICES.length,
+    services: SERVICES.map(({ x402dashRegistered, ...service }) => service),
+    featuredProducts: FEATURED_PRODUCTS,
+  };
 }
 
 export const CATEGORIES = ["Dev & API", "AI & Data", "Web/SEO/Marketing", "Crypto/Solana", "Content/Utils"];

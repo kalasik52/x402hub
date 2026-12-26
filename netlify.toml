@@ -28,3 +28,11 @@
   [headers.values]
     Access-Control-Allow-Origin = "*"
     Content-Type = "text/plain; charset=utf-8"
+
+# Cold agents probe /.well-known/x402 as well as /.well-known/x402.json.
+# Serve the same static catalog if the function route is unavailable.
+[[redirects]]
+  from = "/.well-known/x402"
+  to = "/.well-known/x402.json"
+  status = 200
+  force = true

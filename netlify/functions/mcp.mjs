@@ -48,9 +48,35 @@ function rpcErr(id, code, message) {
   return jsonResponse({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
 }
 
+function acceptedNotification() {
+  return new Response(null, { status: 202, headers: CORS_HEADERS });
+}
+
+function wantsStandaloneSse(req) {
+  const accept = (req.headers.get("accept") || "").toLowerCase();
+  return accept.includes("text/event-stream") && !accept.includes("application/json") && !accept.includes("*/*");
+}
+
+function isNotification(body) {
+  return Boolean(body) && body.id === undefined && typeof body.method === "string";
+}
+
 export default async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS_HEADERS });
   if (req.method === "GET") {
+    // Streamable HTTP clients open GET with Accept: text/event-stream.
+    // This hub is request/response only, so reject immediately instead of
+    // returning JSON that an SSE reader could wait on.
+    if (wantsStandaloneSse(req)) {
+      return new Response(JSON.stringify({ error: "SSE stream not supported; POST JSON-RPC to this endpoint" }), {
+        status: 405,
+        headers: {
+          Allow: "GET, POST, OPTIONS",
+          "Content-Type": "application/json; charset=utf-8",
+          ...CORS_HEADERS,
+        },
+      });
+    }
     return jsonResponse({
       name: "x402hub-mcp",
       version: "1.0.0",
@@ -61,6 +87,10 @@ export default async (req) => {
     });
   }
 
+  if (req.method !== "POST") {
+    return jsonResponse({ error: "Method not allowed" }, 405);
+  }
+
   let body;
   try {
     body = await req.json();
@@ -68,7 +98,16 @@ export default async (req) => {
     return rpcErr(null, -32700, "Parse error: invalid JSON");
   }
 
+  if (Array.isArray(body)) {
+    return rpcErr(null, -32600, "Batch requests are not supported");
+  }
+
   const { id, method, params } = body || {};
+
+  // Stateless hub: tools/list and tools/call work without initialize or a session id.
+  if (isNotification(body) || method === "notifications/initialized") {
+    return acceptedNotification();
+  }
 
   if (method === "initialize") {
     return rpcOk(id, {
@@ -78,7 +117,7 @@ export default async (req) => {
     });
   }
 
-  if (method === "notifications/initialized") {
+  if (method === "ping") {
     return rpcOk(id, {});
   }
 
