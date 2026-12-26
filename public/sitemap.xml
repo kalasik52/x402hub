@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://x402hub-402.netlify.app</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://x402hub-402.netlify.app/llms.txt</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://x402hub-402.netlify.app/.well-known/x402</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://x402hub-402.netlify.app/.well-known/x402.json</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://x402hub-402.netlify.app/openapi.json</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://solguard-402.apps.grok.bot</loc><lastmod>2026-12-20</lastmod></url>
