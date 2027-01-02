@@ -1,4 +1,6 @@
 # x402Hub
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-kalasik52-x402hub-40e77b3f/badge.svg)](https://www.tensorblock.co/mcp/servers/github-kalasik52-x402hub-40e77b3f)
+
 
 An open **discovery catalog** with 50 service entries and four read-only MCP tools. The hub lists metadata; it does not run 50 tools on your behalf. A listed endpoint, or an HTTP 402 response, is not a successful end-to-end service test.
 
